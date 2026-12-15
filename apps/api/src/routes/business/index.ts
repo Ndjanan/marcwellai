@@ -47,9 +47,26 @@ const roleGuard: MiddlewareHandler<BusinessEnv> = async (c, next) => {
   await next();
 };
 
+/**
+ * Publication automatique : après un enregistrement réussi d'un contenu visible sur le site, on relance sa construction.
+ * Sans DEPLOY_HOOK_URL, rien ne se passe. Un échec ne bloque jamais l'enregistrement (le bouton « Publier le site » reste disponible).
+ */
+const autoPublish: MiddlewareHandler<BusinessEnv> = async (c, next) => {
+  await next();
+  const hook = c.env.DEPLOY_HOOK_URL;
+  if (!hook || !/^https:\/\//.test(hook) || !c.res.ok) return;
+  if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)) return;
+  if (!/\/api\/business\/(content|faqs|site-settings)(\/|$)|^\/(content|faqs|site-settings)(\/|$)/.test(c.req.path)) return;
+  const job = fetch(hook, { method: 'POST' })
+    .then((r) => { if (!r.ok) console.warn('[site] publication automatique refusée :', r.status); })
+    .catch(() => console.warn('[site] publication automatique injoignable'));
+  try { c.executionCtx.waitUntil(job); } catch { await job; }
+};
+
 const scoped = new Hono<BusinessEnv>();
 scoped.use('*', requireBusiness);
 scoped.use('*', roleGuard);
+scoped.use('*', autoPublish);
 scoped.route('/', summaryRoutes);
 scoped.route('/', settingsRoutes);
 scoped.route('/', faqRoutes);

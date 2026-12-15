@@ -38,7 +38,7 @@ export default function ProfilePage() {
     const body: Record<string, unknown> = { socials: links };
     for (const t of TEXT) body[t.k] = (f[t.k] ?? "").trim() === "" ? (t.k === "brand_name" || t.k === "owner_name" ? undefined : null) : f[t.k].trim();
     setSaving(true);
-    try { await api.put("/site-settings", body as never); toast("Enregistré. Pensez à publier le site pour que les visiteurs voient les changements."); data.reload(); }
+    try { await api.put("/site-settings", body as never); toast("Enregistré. Le site se met à jour en quelques minutes si la publication automatique est configurée."); data.reload(); }
     catch (err) { setError(errorMessage(err)); } finally { setSaving(false); }
   }
   async function publish() {
@@ -54,7 +54,7 @@ export default function ProfilePage() {
       <PageHeader title="Mon profil et mon site" subtitle="Votre identité, vos coordonnées et vos textes d'accueil." />
       <div className="card mb-4">
         <b className="block">Publier le site</b>
-        <p className="mb-3 text-sm text-slate-700">L'assistant utilise vos changements tout de suite (en moins d'une minute). Le <b>site</b> est reconstruit quand vous publiez.</p>
+        <p className="mb-3 text-sm text-slate-700">L'assistant utilise vos changements tout de suite (en moins d'une minute). Le <b>site</b> est reconstruit automatiquement après chaque enregistrement (si la publication est configurée). Ce bouton permet de relancer à la main.</p>
         <Button type="button" loading={publishing} onClick={() => void publish()}>Publier le site</Button>
       </div>
       <form onSubmit={save} className="card grid gap-4">

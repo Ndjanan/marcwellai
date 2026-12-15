@@ -65,3 +65,23 @@ describe('Publication du site (/site/publish)', () => {
     expect(r.json.error.code).toBe('publication_non_configuree');
   });
 });
+
+describe('Publication automatique', () => {
+  it('sans adresse de publication : enregistrer n’envoie rien et réussit', async () => {
+    const spy = vi.spyOn(globalThis, 'fetch');
+    expect((await call(app, 'POST', '/content', 'tok-a', { kind: 'service', title: 'Auto' })).status).toBe(201);
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it('avec adresse : un enregistrement réussi relance le site, pas une lecture ni une erreur', async () => {
+    const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('ok'));
+    const send = (method: string, body?: unknown) => app.request('/api/business/content', { method, headers: { Authorization: 'Bearer tok-a', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }, { DEPLOY_HOOK_URL: 'https://hook.test/x' });
+    await send('GET');
+    await send('POST', {});
+    expect(spy).not.toHaveBeenCalled();
+    expect((await send('POST', { kind: 'service', title: 'Auto' })).status).toBe(201);
+    expect(spy).toHaveBeenCalledWith('https://hook.test/x', { method: 'POST' });
+    spy.mockRestore();
+  });
+});

@@ -101,3 +101,20 @@ details.fq summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:48px
 #chips button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 14px;font:700 .9rem var(--f);cursor:pointer;min-height:40px}
 #aform{display:flex;gap:8px;padding:12px;background:#fff}#aform input{min-height:48px}#aform button{flex:none;min-width:56px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- animations (désactivées si le visiteur réduit les animations) ---------- */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.hero h1,.hero .lead,.hero .row,.hero .vis{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.1s}.hero .row{animation-delay:.2s}.hero .vis{animation-delay:.25s}
+.hero .chat .bub{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:.5s}
+.hero .chat .bub.out{animation-delay:1.3s}
+.rv{opacity:0;translate:0 24px}
+.rv.in{opacity:1;translate:0 0;transition:opacity .5s ease,translate .5s ease}
+a.card{transition:transform .2s,box-shadow .2s,opacity .5s,translate .5s}
+a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--p)}
+.apn:not([hidden]),#alog .bub{animation:up .25s ease both}
+.mnav:not([hidden]){animation:up .2s ease both}
+}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}

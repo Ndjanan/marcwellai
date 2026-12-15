@@ -45,5 +45,8 @@ max_batch_timeout = 2
 max_retries = 3
 dead_letter_queue = "marc-well-ai-incoming-dlq"
 
+# Tâche planifiée : une seule, quotidienne (nettoyage des anciennes données techniques). Elle ne sert à aucune fonction du site ni de l'assistant.
+# Le plan gratuit Cloudflare limite à 5 tâches planifiées pour TOUT le compte : si le déploiement échoue avec « limit of 5 cron triggers »,
+# laissez la liste vide (crons = []) ou libérez une place dans un autre Worker. Pour l'activer : crons = ["0 3 * * *"]
 [triggers]
-crons = ["*/15 * * * *", "0 3 * * *"]
+crons = []

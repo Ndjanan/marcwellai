@@ -1,0 +1,49 @@
+# =============================================================================
+# MARC-WELL AI — UN Worker = site (/), tableau de bord (/admin/), API et assistant WhatsApp.
+# AUCUN secret ici (valeurs non secrètes seulement). Secrets : voir docs/MARC_WELL_AI.md (section Mise en ligne).
+# Remplacez chaque REPLACE_* avant le déploiement (le build refuse de continuer sinon).
+# =============================================================================
+name = "marcwellai"
+main = "apps/api/src/index.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".build/public"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[vars]
+APP_ENV = "prod"
+BRAND_NAME = "MARC-WELL AI"
+# UUID rendu par provision_business (étape 2 du guide).
+BUSINESS_ID = "6e04bda9-a1ed-4812-8b17-72bda0409371"
+SUPABASE_URL = "https://etzipgnjxvmagccyqdlq.supabase.co"
+# Clé « anon / publishable » de Supabase : PUBLIQUE par conception (jamais la clé service_role).
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0emlwZ25qeHZtYWdjY3lxZGxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTk1OTEsImV4cCI6MjExMTczNTU5MX0.ef1R8hKktxZrCDTekJfER2FwiATEfJ_SMSeyADlVba4"
+# 1re origine = adresse du site (le tableau de bord est sur la même adresse, sous /admin/).
+CORS_ORIGIN = "https://marcwellai.viro9543.workers.dev"
+PUBLIC_DASHBOARD_URL = "https://marcwellai.viro9543.workers.dev/admin"
+# Adresse publique du site (liens envoyés par l'assistant).
+SITE_URL = "https://marcwellai.viro9543.workers.dev"
+# Secret facultatif (publication du site en un clic) : npx wrangler secret put DEPLOY_HOOK_URL
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_ID"
+
+[[queues.producers]]
+binding = "INCOMING_MESSAGES"
+queue = "marc-well-ai-incoming"
+
+[[queues.consumers]]
+queue = "marc-well-ai-incoming"
+max_batch_size = 10
+max_batch_timeout = 2
+max_retries = 3
+dead_letter_queue = "marc-well-ai-incoming-dlq"
+
+[triggers]
+crons = ["*/15 * * * *", "0 3 * * *"]

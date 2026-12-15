@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { client, content, ofKind } from '../config/client';
+import { waLink, hasWhatsapp, personLd } from '../lib/utils';
+const services = ofKind('service'), solutions = ofKind('solution'), projects = ofKind('project'), skills = ofKind('skill'), reviews = ofKind('testimonial'), demos = ofKind('demo');
+const groups = [...new Set(skills.map((s) => s.category ?? 'Compétences'))].map((c) => ({ c, list: skills.filter((s) => (s.category ?? 'Compétences') === c) }));
+---
+<Base description={client.description} jsonLd={personLd()}>
+{!content.loaded && <section><div class="w"><div class="msg er">Le site est en cours de configuration. Renseignez « Mon profil et mon site » et « Contenu » dans le tableau de bord, puis « Publier le site ».</div></div></section>}
+<section class="hero"><div class="w g"><div>
+<span class="lab">{[client.owner, client.city].filter(Boolean).join(' · ')}</span>
+<h1>{client.headline}</h1>
+{(client.heroText || client.tagline) && <p class="lead">{client.heroText || client.tagline}</p>}
+<div class="row">
+{services.length > 0 && <a class="btn" href="/services/">Voir mes services<Icon name="arrow" size={18} /></a>}
+{solutions.length > 0 && <a class="btn o" href="/solutions/">Mes solutions et démos</a>}
+<a class="btn o" href="/contact/" data-open-assistant>Parler à l’assistant</a>
+</div></div>
+{client.photo ? <div class="vis" style="max-width:380px;margin:0 auto"><img src={client.photo} alt={`Portrait de ${client.owner}`} width="380" height="380" /></div> : <div class="chat" aria-hidden="true"><div class="t">{client.businessName}</div><div class="bub in">Bonjour 👋 Je suis l’assistant de {client.businessName}.</div><div class="bub out">Que proposez-vous ?</div></div>}
+</div></section>
+
+{services.length > 0 && <section class="alt"><div class="w"><span class="lab">Services</span><h2>Ce que je peux faire pour vous</h2>
+<div class="grid g3">{services.slice(0, 3).map((s) => <div class="card"><h3>{s.title}</h3>{s.price_label && <div class="price" style="font-size:1.5rem">{s.price_label}</div>}{s.subtitle && <p class="mut">{s.subtitle}</p>}</div>)}</div>
+<p style="margin-top:20px"><a href="/services/"><b>Tous les services →</b></a></p></div></section>}
+
+{solutions.length > 0 && <section><div class="w"><span class="lab">Solutions</span><h2>Mes solutions et SaaS</h2>
+<div class="grid g3">{solutions.slice(0, 3).map((s) => <a class="card soft" href={`/solutions/#${s.id}`} style="text-decoration:none">{s.image_url && <div class="vis" style="margin-bottom:12px"><img src={s.image_url} alt={`Aperçu de ${s.title}`} loading="lazy" /></div>}<h3>{s.title}</h3>{s.subtitle && <p class="mut">{s.subtitle}</p>}</a>)}</div>
+<p style="margin-top:20px"><a href="/solutions/"><b>{demos.length > 0 ? 'Toutes les solutions et démos →' : 'Toutes les solutions →'}</b></a></p></div></section>}
+
+{projects.length > 0 && <section class="alt"><div class="w"><span class="lab">Réalisations</span><h2>Projets livrés</h2>
+<div class="grid g2">{projects.slice(0, 2).map((p) => <a class="card soft" href={`/realisations/#${p.id}`} style="text-decoration:none"><h3>{p.title}</h3>{(p.subtitle || p.category) && <p class="mut">{p.subtitle ?? p.category}</p>}</a>)}</div>
+<p style="margin-top:20px"><a href="/realisations/"><b>Toutes les réalisations →</b></a></p></div></section>}
+
+{groups.length > 0 && <section><div class="w"><span class="lab">Compétences</span><h2>Mes outils et savoir-faire</h2>
+{groups.map((g) => <div style="margin-bottom:14px"><b>{g.c}</b><div class="row" style="margin-top:6px">{g.list.map((s) => <span class="tag">{s.title}</span>)}</div></div>)}</div></section>}
+
+{reviews.length > 0 && <section class="alt"><div class="w"><span class="lab">Témoignages</span><h2>Ce que disent mes clients</h2>
+<div class="grid g2">{reviews.map((r) => <figure class="card soft" style="margin:0"><blockquote style="margin:0 0 12px">« {r.description} »</blockquote><figcaption><b>{r.title}</b>{r.category ? ` — ${r.category}` : ''}</figcaption></figure>)}</div></div></section>}
+
+<section class="dark"><div class="w" style="text-align:center"><h2>{client.cta.title}</h2>{client.cta.text && <p class="mut" style="margin-inline:auto">{client.cta.text}</p>}
+<div class="row" style="justify-content:center"><a class="btn" href="/contact/">Me contacter</a>{hasWhatsapp && <a class="btn y" href={waLink('Bonjour, je vous contacte depuis votre site.')} target="_blank" rel="noopener" data-wa="whatsapp_contact"><Icon name="whatsapp" size={20} />WhatsApp</a>}</div></div></section>
+</Base>

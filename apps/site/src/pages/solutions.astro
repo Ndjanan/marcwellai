@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { client, ofKind } from '../config/client';
+import { ITEM_STATUS_LABEL_FR } from '../../../../packages/shared/src/portfolio';
+const solutions = ofKind('solution'), demos = ofKind('demo');
+const orphans = demos.filter((d) => !d.parent_id || !solutions.some((s) => s.id === d.parent_id));
+---
+<Base title="Solutions et démos" description={`Les solutions et SaaS de ${client.owner}, avec leurs démos à tester en ligne.`}>
+<section><div class="w"><span class="lab">Solutions</span><h1>Mes solutions et démos</h1><p class="lead">Des outils conçus pour des commerces et des entreprises. Testez les démos en ligne.</p>
+{solutions.map((s) => { const own = demos.filter((d) => d.parent_id === s.id); return <article class="case" id={s.id}>
+<div>{s.image_url ? <div class="vis"><img src={s.image_url} alt={`Aperçu de ${s.title}`} loading="lazy" /></div> : <div class="vis" style="padding:48px 20px;text-align:center"><b style="font-size:1.4rem">{s.title}</b></div>}</div>
+<div><h2>{s.title}</h2>{s.status && <p><span class="tag">{ITEM_STATUS_LABEL_FR[s.status]}</span></p>}{s.subtitle && <p class="lead">{s.subtitle}</p>}{s.description && <p>{s.description}</p>}
+{s.audience && <p class="kv"><b>Pour qui</b>{s.audience}</p>}{s.client_name && <p class="kv"><b>Réalisée pour</b>{s.client_name}</p>}
+{s.features.length > 0 && <ul class="ul">{s.features.map((x) => <li>{x}</li>)}</ul>}
+<div class="row">{own.map((d) => <a class="btn" href={d.demo_url ?? d.url ?? '#'} target="_blank" rel="noopener">{`Tester : ${d.title}`}</a>)}{s.url && <a class="btn o" href={s.url} target="_blank" rel="noopener">Voir le site</a>}<a class="btn o" href={`/contact/?service=${encodeURIComponent(s.title)}#formulaire`}>En savoir plus</a></div></div></article>; })}
+{orphans.length > 0 && <><h2 style="margin-top:32px">Autres démos</h2><div class="row">{orphans.map((d) => <a class="btn" href={d.demo_url ?? d.url ?? '#'} target="_blank" rel="noopener">{d.title}</a>)}</div></>}
+{solutions.length === 0 && orphans.length === 0 && <p>Les solutions seront bientôt présentées ici.</p>}
+</div></section>
+</Base>

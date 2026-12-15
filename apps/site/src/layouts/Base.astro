@@ -1,0 +1,90 @@
+---
+import { client, content, onColor, ofKind } from '../config/client';
+import { waLink, abs, hasWhatsapp } from '../lib/utils';
+import Icon from '../components/Icon.astro';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/wp.css';
+const { title, description = client.description, jsonLd, image, noFab = false } = Astro.props;
+const full = title ? `${title} | ${client.businessName}` : client.tagline ? `${client.businessName} — ${client.tagline}` : client.businessName;
+const url = abs(Astro.url.pathname);
+const mark = client.owner.split(/[\s-]+/).map((w: string) => w[0] ?? '').join('').slice(0, 2).toUpperCase() || 'AI';
+const path = Astro.url.pathname;
+const onP = client.onPrimary || onColor(client.primaryColor);
+const has = (k: 'service' | 'solution' | 'project') => ofKind(k).length > 0;
+const nav: [string, string][] = ([['/', 'Accueil'], has('service') && ['/services/', 'Services'], has('solution') && ['/solutions/', 'Solutions et démos'], has('project') && ['/realisations/', 'Réalisations'], ['/a-propos/', 'À propos'], ['/contact/', 'Contact']] as ([string, string] | false)[]).filter((x): x is [string, string] => Boolean(x));
+const isOn = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html><html lang="fr" style={`--p:${client.primaryColor};--s:${client.secondaryColor};--on-p:${onP}`}><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full}</title><meta name="description" content={description}><link rel="canonical" href={url}><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content={full}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content={client.businessName}><meta name="theme-color" content="#111111"><meta name="twitter:card" content="summary_large_image">{image && <meta property="og:image" content={abs(image)} />}
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head><body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wax" aria-hidden="true"></div>
+<header class="hd"><div class="w">
+<a class="logo" href="/" aria-label={`${client.businessName}, accueil`}><span class="mk">{mark}</span>{client.businessName}</a>
+<nav class="dn" aria-label="Navigation">{nav.map(([h, l]) => <a href={h} aria-current={isOn(h) ? 'page' : undefined}>{l}</a>)}</nav>
+{hasWhatsapp && <a class="btn sm cta-h" href={waLink('Bonjour, je vous contacte depuis votre site.')} target="_blank" rel="noopener" data-wa="whatsapp_header"><Icon name="whatsapp" size={18} />WhatsApp</a>}
+<button class="ib mn" id="mnBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><Icon name="menu" size={26} /></button>
+</div></header>
+<div class="mnav" id="mnav" hidden><div class="x"><button class="ib" id="mnX" type="button" aria-label="Fermer le menu"><Icon name="close" size={26} /></button></div>{nav.map(([h, l]) => <a href={h}>{l}</a>)}{content.faqs.length > 0 && <a href="/faq/">Questions fréquentes</a>}</div>
+<main id="main"><slot /></main>
+<footer class="ft"><div class="w cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mk">{mark}</span>{client.businessName}</a><p style="margin-top:12px">{client.tagline || client.description}</p>{client.socials.map((x) => <a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>)}</div>
+<div><h4>Pages</h4>{nav.map(([h, l]) => <a href={h}>{l}</a>)}<a href="/faq/">Questions fréquentes</a></div>
+<div><h4>Contact</h4>{hasWhatsapp && <a href={waLink('Bonjour, je voudrais des informations.')} target="_blank" rel="noopener">WhatsApp{client.phoneDisplay ? ` : ${client.phoneDisplay}` : ''}</a>}{client.email && <a href={`mailto:${client.email}`}>{client.email}</a>}{(client.address || client.city) && <span style="display:block;padding:5px 0">{client.address || client.city}</span>}{client.hours && <span style="display:block;padding:5px 0">{client.hours}</span>}{content.faqs.length > 0 && <a href="/faq/">Questions fréquentes</a>}<a href="/cgv/">Conditions</a><a href="/confidentialite/">Confidentialité</a></div>
+</div>
+<div class="w cp"><span>© {new Date().getFullYear()} {client.businessName}{client.owner ? ` — ${client.owner}` : ''}</span><span>{client.tagline}</span></div></footer>
+{!noFab && <button class="ast" id="astBtn" type="button" aria-haspopup="dialog" aria-controls="apn" data-open-assistant>💬 Assistant</button>}
+{!noFab && hasWhatsapp && <a class="fab" href={waLink('Bonjour, j’ai une question.')} target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp" data-wa="whatsapp_floating"><Icon name="whatsapp" size={30} /></a>}
+{!noFab && <section class="apn" id="apn" role="dialog" aria-label={`Assistant ${client.businessName}`} aria-modal="false" hidden style="padding:0">
+<header><b>Assistant {client.businessName}</b><button type="button" id="aclose" aria-label="Fermer l’assistant">×</button></header>
+<div id="alog" aria-live="polite"></div><div id="chips"></div>
+<form id="aform" autocomplete="off"><input id="ain" type="text" maxlength="500" placeholder="Écrivez votre message…" aria-label="Votre message" /><button class="btn sm" type="submit" aria-label="Envoyer"><Icon name="send" size={18} /></button></form>
+</section>}
+<script is:inline define:vars={{ wa: client.whatsappNumber, name: client.businessName }}>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var mn=$('mnav'),mb=$('mnBtn');
+mb.addEventListener('click',function(){mn.hidden=false;mb.setAttribute('aria-expanded','true')});
+$('mnX').addEventListener('click',function(){mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.focus()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;try{navigator.sendBeacon('/public/events/whatsapp-click',new Blob([JSON.stringify({target:a.getAttribute('data-wa')})],{type:'application/json'}))}catch(_){}},true);
+
+/* ---------- Assistant WhatsApp Pro ---------- */
+var panel=$('apn');if(!panel)return;
+var log=$('alog'),chips=$('chips'),form=$('aform'),inp=$('ain'),opener=null,busy=false,started=false;
+var sid=null;try{sid=localStorage.getItem('wp-sid')}catch(_){}
+if(!sid||!/^[A-Za-z0-9_-]{8,64}$/.test(sid)){sid=((window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);if(sid.length<8)sid+='wpwpwpwp';try{localStorage.setItem('wp-sid',sid)}catch(_){}}
+var state=null,hist=[];
+try{var saved=JSON.parse(sessionStorage.getItem('wp-chat')||'null');if(saved&&saved.hist){hist=saved.hist.slice(-40);state=saved.state||null}}catch(_){}
+function save(){try{sessionStorage.setItem('wp-chat',JSON.stringify({hist:hist.slice(-40),state:state}))}catch(_){}}
+function linkify(el,t){var re=/(https?:\/\/[^\s]+)/g,last=0,m;while((m=re.exec(t))){if(m.index>last)el.appendChild(document.createTextNode(t.slice(last,m.index)));var a=document.createElement('a');a.href=m[1];a.textContent=m[1];a.target='_blank';a.rel='noopener';el.appendChild(a);last=m.index+m[1].length}if(last<t.length)el.appendChild(document.createTextNode(t.slice(last)))}
+function add(t,who,keep){var d=document.createElement('div');d.className='bub '+(who==='me'?'out':'in');linkify(d,t);log.appendChild(d);log.scrollTop=log.scrollHeight;if(keep!==false){hist.push({w:who,t:t});save()}return d}
+function setChips(list){chips.textContent='';(list||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){send(c)});chips.appendChild(b)})}
+function fallback(){add('Je n’arrive pas à joindre l’assistant pour le moment. '+(wa?'Écrivez directement sur WhatsApp : https://wa.me/'+wa:'Utilisez la page Contact.')+'\nSouhaitez-vous réessayer plus tard ?','bot')}
+function call(text){
+  busy=true;
+  return fetch('/public/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,state:state||undefined,text:text||undefined})})
+   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+   .then(function(j){var d=j.data;state=d.state;add(d.text,'bot');setChips(d.chips);save()})
+   .catch(function(){setChips([]);fallback()})
+   .then(function(){busy=false});
+}
+function send(text){if(busy||!text)return;add(text,'me');setChips([]);inp.value='';call(text)}
+form.addEventListener('submit',function(e){e.preventDefault();send(inp.value.trim())});
+function open(intent){
+  opener=document.activeElement;panel.hidden=false;
+  if(!started){started=true;hist.forEach(function(h){add(h.t,h.w,false)});
+    if(!hist.length){call(null).then(function(){if(intent==='demo')send('2. Voir une démo')});inp.focus();return}}
+  else if(intent==='demo'&&state&&state.step==='menu'){send('2. Voir une démo')}
+  inp.focus();
+}
+function close(){panel.hidden=true;if(opener&&opener.focus)opener.focus()}
+$('aclose').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close()});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-open-assistant]');if(!t)return;e.preventDefault();open(t.getAttribute('data-open-assistant')||'')});
+})();
+</script>
+</body></html>

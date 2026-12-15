@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { client, ofKind } from '../config/client';
+const services = ofKind('service');
+const ld = services.map((s) => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.title, ...(s.subtitle || s.description ? { description: s.subtitle ?? s.description } : {}), provider: { '@type': 'ProfessionalService', name: client.businessName } }));
+---
+<Base title="Services" description={`Les services proposés par ${client.owner} : ce qui est inclus, les limites et les prix.`} jsonLd={ld}>
+<section><div class="w"><span class="lab">Services</span><h1>Ce que je propose</h1><p class="lead">Ce qui est inclus, ce qui ne l’est pas, et le prix.</p></div></section>
+{services.map((s, i) => <section class={i % 2 === 0 ? 'alt' : ''} id={s.id}><div class="w"><div class="grid g2">
+<div><h2>{s.title}</h2>{s.price_label && <div class="price">{s.price_label}</div>}{s.subtitle && <p class="lead" style="margin-top:12px">{s.subtitle}</p>}{s.description && <p>{s.description}</p>}{s.delay && <p><b>Délai :</b> {s.delay}</p>}
+<a class="btn k" href={`/contact/?service=${encodeURIComponent(s.title)}#formulaire`}>Demander ce service</a></div>
+{(s.features.length > 0 || s.limits.length > 0) && <div class="card">{s.features.length > 0 && <><h3>Inclus</h3><ul class="ul">{s.features.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul></>}{s.limits.length > 0 && <><h3>Limites</h3><ul class="ul no">{s.limits.map((x) => <li><Icon name="minus" size={18} />{x}</li>)}</ul></>}</div>}
+</div></div></section>)}
+{services.length === 0 && <section><div class="w"><p>Les services seront bientôt présentés ici.</p></div></section>}
+</Base>

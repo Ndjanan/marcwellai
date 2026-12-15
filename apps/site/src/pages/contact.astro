@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { client, ofKind } from '../config/client';
+import { waLink, hasWhatsapp, personLd } from '../lib/utils';
+const services = ofKind('service');
+---
+<Base title="Contact" description={`Contactez ${client.owner} : demandez une démo, un devis ou un rendez-vous.`} jsonLd={personLd()}>
+<section><div class="w grid g2" style="align-items:start">
+<div><span class="lab">Contact</span><h1>Parlons de votre projet</h1><p class="lead">Remplissez le formulaire ou écrivez directement.</p>
+{hasWhatsapp && <p><a class="btn" href={waLink('Bonjour, je voudrais des informations.')} target="_blank" rel="noopener" data-wa="whatsapp_contact"><Icon name="whatsapp" size={20} />Écrire sur WhatsApp</a></p>}
+<dl class="ct">{client.phoneDisplay && <div><dt>WhatsApp</dt><dd>{client.phoneDisplay}</dd></div>}{client.email && <div><dt>E-mail</dt><dd><a href={`mailto:${client.email}`}>{client.email}</a></dd></div>}{client.hours && <div><dt>Disponibilités</dt><dd>{client.hours}</dd></div>}{(client.address || client.city) && <div><dt>Lieu</dt><dd>{client.address || client.city}</dd></div>}</dl></div>
+<div class="card" id="formulaire"><h2 style="font-size:1.5rem">Envoyer une demande</h2>
+<form class="f" id="lf" novalidate>
+<div><label for="f-name">Votre nom</label><input id="f-name" name="name" required maxlength="120" autocomplete="name" /></div>
+<div><label for="f-shop">Votre entreprise ou projet</label><input id="f-shop" name="shop_name" required maxlength="160" autocomplete="organization" /></div>
+<div><label for="f-act">Votre activité</label><input id="f-act" name="activity" required maxlength="160" /></div>
+<div><label for="f-need">Votre besoin</label><textarea id="f-need" name="need" required maxlength="1000"></textarea></div>
+<div><label for="f-wa">Votre numéro WhatsApp</label><input id="f-wa" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="6 77 12 34 56" maxlength="40" /></div>
+{services.length > 0 && <div><label for="f-offer">Service qui vous intéresse</label><select id="f-offer" name="offer"><option value="">Je ne sais pas encore</option>{services.map((s) => <option value={s.title}>{s.title}{s.price_label ? ` — ${s.price_label}` : ''}</option>)}</select></div>}
+<div class="hp" aria-hidden="true"><label for="f-web">Ne pas remplir</label><input id="f-web" name="website" tabindex="-1" autocomplete="off" /></div>
+<button class="btn k" type="submit">Envoyer ma demande</button>
+<div id="lmsg" role="status" aria-live="polite"></div>
+</form></div></div></section>
+<script is:inline define:vars={{ wa: client.whatsappNumber }}>
+(function(){
+var q=new URLSearchParams(location.search),o=q.get('service'),sel=document.getElementById('f-offer');
+if(o&&sel){var found=[].some.call(sel.options,function(x){return x.value===o});if(!found){var op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op)}sel.value=o}
+var f=document.getElementById('lf'),m=document.getElementById('lmsg');
+function say(t,c){m.className='msg '+c;m.textContent=t}
+f.addEventListener('submit',function(e){
+  e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+  if(!d.offer)delete d.offer;
+  for(var k of ['name','shop_name','activity','need','whatsapp']){if(!d[k]){say('Merci de remplir tous les champs.','er');return}}
+  var b=f.querySelector('button');b.disabled=true;say('Envoi en cours…','ok');
+  fetch('/public/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(x.ok){f.reset();say('Merci ✅ Votre demande est envoyée. Vous serez contacté sur WhatsApp.','ok')}
+    else{say((x.j&&x.j.error&&x.j.error.message)||'Votre demande n’a pas pu être envoyée.','er')}
+  }).catch(function(){
+    say(wa?'Envoi impossible pour le moment. Écrivez directement sur WhatsApp :':'Envoi impossible pour le moment. Réessayez dans un instant.','er');
+    if(wa){var a=document.createElement('a');a.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Bonjour, je suis '+d.name+' ('+d.shop_name+'). '+d.need);a.textContent=' Ouvrir WhatsApp';a.target='_blank';a.rel='noopener';m.appendChild(a)}
+  }).then(function(){b.disabled=false});
+});
+})();
+</script>
+</Base>

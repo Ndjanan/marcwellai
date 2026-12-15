@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { client } from '../config/client';
+---
+<Base title="Conditions" description={`Conditions de service de ${client.businessName}.`}><div class="prose"><h1>Conditions de service</h1><p><i>Projet de texte : à faire valider avant publication.</i></p>
+<h2>Prestataire</h2><p>{client.businessName}, exploité par {client.owner}{client.city ? `, ${client.city}` : ''}.{client.email ? ` Contact : ${client.email}.` : ''}</p>
+<h2>Services et prix</h2><p>Le contenu de chaque service, ses limites et son prix sont ceux indiqués sur la page <a href="/services/">Services</a> ; ce qui n’y figure pas n’est pas inclus. Les prix sont en FCFA.</p>
+<h2>Démarrage et paiement</h2><p>Le démarrage, le délai et les modalités de paiement sont confirmés par écrit, sur WhatsApp, avant le début du travail. Ne communiquez jamais de données bancaires à l’assistant du site.</p></div></Base>

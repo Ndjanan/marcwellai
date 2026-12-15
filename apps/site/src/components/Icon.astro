@@ -1,0 +1,15 @@
+---
+// Pictogrammes en trait (24×24) utilisés par le site.
+const { name, size = 24, class: cls = '' } = Astro.props;
+const P: Record<string, string> = {
+  whatsapp: 'M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3zM8.500 9.200c.3 2.600 2.800 5 5.400 5.500l1.300-1.300-1.800-.9-.8.700c-1-.4-1.900-1.300-2.300-2.300l.7-.8-.9-1.800z',
+  check: 'M5 12.500l4.500 4.500L19 7',
+  minus: 'M6 12h12',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  send: 'M21 3L3 10.500l7 2.500 2.500 7zM10 13l11-10'
+};
+const d = P[name] ?? P.check;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>

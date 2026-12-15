@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { client } from '../config/client';
+---
+<Base title="Confidentialité" description={`Quelles données ${client.businessName} recueille, pourquoi, et comment en demander la suppression.`}><div class="prose"><h1>Confidentialité</h1><p><i>Projet de texte : à faire valider avant publication.</i></p>
+<h2>Données recueillies</h2><p>Quand vous remplissez le formulaire ou parlez à l’assistant (site ou WhatsApp), nous enregistrons ce que vous écrivez : nom, entreprise, activité, besoin, numéro WhatsApp, disponibilités. Aucune donnée bancaire n’est demandée.</p>
+<h2>Pourquoi</h2><p>Uniquement pour répondre à votre demande (démo, rendez-vous, devis) et vous contacter.</p>
+<h2>Qui y accède</h2><p>{client.owner}, via son tableau de bord. Les données ne sont pas vendues.</p>
+<h2>Vos droits</h2><p>Pour consulter, corriger ou faire supprimer vos données{client.email ? <>, écrivez à <a href={`mailto:${client.email}`}>{client.email}</a></> : ', contactez-nous via la page Contact'}.</p>
+<h2>Stockage local</h2><p>L’assistant garde un identifiant de session dans votre navigateur pour retrouver la conversation. Il n’y a pas de publicité.</p></div></Base>

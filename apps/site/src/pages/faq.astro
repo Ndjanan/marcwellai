@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { client, content } from '../config/client';
+const faqs = content.faqs;
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) };
+---
+<Base title="Questions fréquentes" description={`Les réponses aux questions les plus fréquentes sur ${client.businessName}.`} jsonLd={faqs.length ? ld : undefined}><div class="prose"><h1>Questions fréquentes</h1><p style="margin-bottom:24px">Une autre question ? Parlez à l’assistant ou écrivez-moi.</p>{faqs.map((f) => <details class="fq"><summary>{f.question}</summary><p>{f.answer}</p></details>)}{faqs.length === 0 && <p>Les questions fréquentes seront bientôt publiées.</p>}</div></Base>

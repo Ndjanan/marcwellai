@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { client, ofKind } from '../config/client';
+const projects = ofKind('project');
+---
+<Base title="Réalisations" description={`Les projets réalisés par ${client.owner} : le problème, la solution et le résultat.`}>
+<section><div class="w"><span class="lab">Réalisations</span><h1>Projets livrés</h1>
+{projects.map((p) => <article class="case" id={p.id}>
+<div>{p.image_url ? <div class="vis"><img src={p.image_url} alt={`Aperçu de ${p.title}`} loading="lazy" /></div> : <div class="vis" style="padding:48px 20px;text-align:center"><b style="font-size:1.4rem">{p.title}</b></div>}</div>
+<div><h2>{p.title}</h2>{(p.client_name || p.category) && <p class="mut">{[p.client_name, p.category].filter(Boolean).join(' · ')}</p>}{p.subtitle && <p class="lead">{p.subtitle}</p>}
+{p.problem && <p class="kv"><b>Le problème</b>{p.problem}</p>}{p.solution && <p class="kv"><b>La solution</b>{p.solution}</p>}{p.result && <p class="kv"><b>Le résultat</b>{p.result}</p>}
+<div class="row">{p.demo_url && <a class="btn" href={p.demo_url} target="_blank" rel="noopener">Voir la démo</a>}{p.url && <a class="btn o" href={p.url} target="_blank" rel="noopener">Voir le projet</a>}<a class="btn o" href={`/contact/?service=${encodeURIComponent(p.title)}#formulaire`}>Demander la même chose</a></div></div></article>)}
+{projects.length === 0 && <p>Les réalisations seront bientôt présentées ici.</p>}
+</div></section>
+</Base>

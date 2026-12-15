@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { client, ofKind } from '../config/client';
+import { waLink, hasWhatsapp, paragraphs } from '../lib/utils';
+const skills = ofKind('skill');
+const groups = [...new Set(skills.map((s) => s.category ?? 'Compétences'))].map((c) => ({ c, list: skills.filter((s) => (s.category ?? 'Compétences') === c) }));
+---
+<Base title={`À propos de ${client.owner}`} description={client.bio ? client.bio.slice(0, 160) : client.description}>
+<section><div class="w grid g2" style="align-items:center">
+{client.photo && <div class="vis" style="max-width:380px"><img src={client.photo} alt={`Portrait de ${client.owner}`} width="380" height="380" /></div>}
+<div><span class="lab">À propos</span><h1>{client.owner}</h1>{client.city && <p class="mut"><b>{client.businessName}</b> · {client.city}</p>}
+{paragraphs(client.bio).map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+<div class="row">{hasWhatsapp && <a class="btn" href={waLink(`Bonjour ${client.owner}, je voudrais échanger avec vous.`)} target="_blank" rel="noopener" data-wa="whatsapp_contact"><Icon name="whatsapp" size={20} />Écrire sur WhatsApp</a>}<a class="btn o" href="/contact/">Me contacter</a>{client.socials.map((x) => <a class="btn o sm" href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>)}</div></div></div></section>
+{groups.length > 0 && <section class="alt"><div class="w"><h2>Compétences</h2>{groups.map((g) => <div style="margin-bottom:16px"><b>{g.c}</b><div class="row" style="margin-top:6px">{g.list.map((s) => <span class="tag" title={s.subtitle ?? ''}>{s.title}</span>)}</div></div>)}</div></section>}
+</Base>

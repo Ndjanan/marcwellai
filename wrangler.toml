@@ -32,7 +32,7 @@ SITE_URL = "https://marcwellai.viro9543.workers.dev"
 
 [[kv_namespaces]]
 binding = "CACHE"
-id = "REPLACE_WITH_KV_ID"
+id = "fea16320856e471cb055fcbe50a3cdd4"
 
 [[queues.producers]]
 binding = "INCOMING_MESSAGES"

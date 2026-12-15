@@ -34,7 +34,7 @@ export const client = {
   cta: { title: st.cta_title ?? 'Parlons de votre projet', text: st.cta_text ?? '' },
   websiteUrl: (process.env.SITE_URL || 'http://localhost:4321').replace(/\/+$/, ''),
   // Design (pas du contenu)
-  primaryColor: '#25D366', secondaryColor: '#1DA851', onPrimary: '#111111'
+  primaryColor: '#0F7A52', secondaryColor: '#0B6342', onPrimary: '#FFFFFF'
 };
 if (process.env.NODE_ENV === 'production' && content.loaded && !st.whatsapp_number) {
   console.warn('\n[site] ⚠ Aucun numéro WhatsApp dans « Mon profil et mon site » : les boutons WhatsApp seront masqués.\n');

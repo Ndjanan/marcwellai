@@ -30,12 +30,12 @@ function Shell() {
   return (
     <div className="min-h-screen md:flex">
       {/* Menu latéral : ordinateur et tablette — marine du pied de page du site */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-navy p-4 text-[#B7C2DD] md:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-navy p-4 text-[#B4C9C1] md:flex">
         <div className="mb-5 flex items-center gap-2.5 px-2"><span className="grid h-9 w-9 place-items-center rounded-[10px] bg-brand-700 text-lg font-extrabold text-white">{BRAND_INITIAL}</span><span className="truncate text-xl font-extrabold tracking-tight text-white">{BRAND}</span></div>
         <div className="mb-4 rounded-xl bg-white/10 px-3 py-2"><b className="block truncate text-white">{me?.business?.business_name}</b><span className="flex items-center gap-1.5 text-sm"><i className={`h-2 w-2 rounded-full ${me?.bot?.is_enabled ? "bg-emerald-400" : "bg-slate-400"}`} />{me?.bot?.is_enabled ? "Assistant actif" : "Assistant en pause"}</span></div>
         <nav className="grid gap-1" aria-label="Navigation principale">
           {side.map(({ to, label, icon: Icon, ...r }) => (
-            <NavLink key={to} to={to} end={"end" in r} className={({ isActive }) => `flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold transition ${isActive ? "bg-brand-700 text-white shadow-[0_8px_20px_rgba(31,91,255,.35)]" : "hover:bg-white/10 hover:text-white"}`}>
+            <NavLink key={to} to={to} end={"end" in r} className={({ isActive }) => `flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold transition ${isActive ? "bg-brand-700 text-white shadow-[0_8px_20px_rgba(15,122,82,.35)]" : "hover:bg-white/10 hover:text-white"}`}>
               <span className="relative"><Icon size={20} /><Dot n={badge(to)} /></span>{label}
             </NavLink>
           ))}

@@ -98,10 +98,10 @@ export default function LoginPage() {
   const formCls = "card space-y-4 !rounded-[20px] !p-6 shadow-soft";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#F7F9FF,#F4F7FE)]">
+    <main className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#F7F9FF,#F5F8F7)]">
       {/* Cercle et pastilles : décor du bandeau d'accueil du site */}
       <div aria-hidden className="pointer-events-none absolute -left-40 -top-52 h-[520px] w-[520px] rounded-full bg-[#E3EBFF] [animation:flt_9s_ease-in-out_infinite]" />
-      <div aria-hidden className="pointer-events-none absolute right-6 top-6 hidden h-24 w-24 opacity-35 [animation:drift_5s_linear_infinite] [background:radial-gradient(#1F5BFF_2px,transparent_2.5px)_0_0/14px_14px] md:block" />
+      <div aria-hidden className="pointer-events-none absolute right-6 top-6 hidden h-24 w-24 opacity-35 [animation:drift_5s_linear_infinite] [background:radial-gradient(#0F7A52_2px,transparent_2.5px)_0_0/14px_14px] md:block" />
 
       <div className="relative mx-auto grid min-h-screen max-w-5xl items-center gap-10 px-5 py-10 md:grid-cols-[1.02fr_.98fr]">
         <section>

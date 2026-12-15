@@ -118,3 +118,36 @@ a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--p)}
 }
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}}
+
+/* ---------- refonte : sobre et professionnelle ---------- */
+:root{--ink:#0A211B;--mut:#52655F;--soft:#F5F8F7;--line:#DFE7E4;--y:#8FE3B8;--r:14px}
+body{font-size:17px}
+h1,h2{letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05}
+.wax{display:none}
+section{padding:80px 0}
+.lab{background:none;color:var(--s);padding:0;text-transform:none;letter-spacing:0;font-size:.95rem}
+.mk{border-radius:8px}
+.dn a[aria-current=page]{box-shadow:none;color:var(--s)}
+.btn{border-radius:10px;border-width:1px;min-height:48px}
+.btn:hover{box-shadow:0 8px 20px rgba(10,33,27,.18)}
+.btn.o{border-color:var(--line);background:#fff}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--ink)}
+/* accueil : bandeau vert profond */
+.hero{background:#0A211B;color:#fff;padding:88px 0 96px}
+.hero .lab,.hero .lead{color:#B4C9C1}
+.hero .btn:not(.o){background:var(--y);border-color:var(--y);color:#0A211B}
+.hero .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.hero .chat{color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero .chat .t{border-radius:4px 4px 0 0}
+.hero .vis{border:0}
+.dark{background:#0C3B2E}
+.card,.card.soft{border:1px solid var(--line);box-shadow:none;padding:28px}
+a.card:hover{box-shadow:0 16px 36px rgba(10,33,27,.1);border-color:var(--s)}
+.vis,.tw,details.fq{border:1px solid var(--line)}
+.tag{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:600}
+th{background:#0A211B}
+input,textarea,select{border:1px solid #C6D3CE;border-radius:10px}
+.ast{border:0;background:#0A211B;color:#fff}
+.apn{border:1px solid var(--line);border-radius:16px}.apn header{background:#0A211B}
+#chips button{border:1px solid #C6D3CE}
+.ft{background:#0A211B}
